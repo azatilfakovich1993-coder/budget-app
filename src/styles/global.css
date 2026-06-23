@@ -448,6 +448,31 @@ button, input, select {
   font-weight: 600;
 }
 
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quick-link-card {
+  background: var(--surface);
+  border: none;
+  border-radius: 14px;
+  padding: 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.quick-link-icon {
+  font-size: 20px;
+}
+
 .reminder-list {
   display: flex;
   flex-direction: column;

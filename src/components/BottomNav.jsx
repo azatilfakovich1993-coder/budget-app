@@ -2,11 +2,12 @@ import { Link, useLocation } from 'react-router-dom'
 
 const TABS = [
   { to: '/', label: 'Ввод', icon: '➕', match: ['/'] },
-  { to: '/dashboard', label: 'Главная', icon: '🏠', match: ['/dashboard'] },
-  { to: '/history', label: 'История', icon: '📜', match: ['/history'] },
-  { to: '/goals', label: 'Цели', icon: '🎯', match: ['/goals'] },
-  { to: '/credits', label: 'Платежи', icon: '💳', match: ['/credits'] },
-  { to: '/analytics', label: 'Анализ', icon: '📊', match: ['/analytics'] },
+  {
+    to: '/dashboard',
+    label: 'Главная',
+    icon: '🏠',
+    match: ['/dashboard', '/history', '/goals', '/credits', '/analytics'],
+  },
   { to: '/profile', label: 'Профиль', icon: '👤', match: ['/profile'] },
 ]
 

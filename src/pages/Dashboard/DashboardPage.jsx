@@ -68,6 +68,25 @@ export default function DashboardPage() {
         + Новая операция
       </button>
 
+      <div className="quick-links-grid">
+        <button type="button" className="quick-link-card" onClick={() => navigate('/history')}>
+          <span className="quick-link-icon">📜</span>
+          <span>История</span>
+        </button>
+        <button type="button" className="quick-link-card" onClick={() => navigate('/goals')}>
+          <span className="quick-link-icon">🎯</span>
+          <span>Цели{goals.length > 0 ? ` · ${goals.length}` : ''}</span>
+        </button>
+        <button type="button" className="quick-link-card" onClick={() => navigate('/credits')}>
+          <span className="quick-link-icon">💳</span>
+          <span>Платежи{credits.length > 0 ? ` · ${credits.length}` : ''}</span>
+        </button>
+        <button type="button" className="quick-link-card" onClick={() => navigate('/analytics')}>
+          <span className="quick-link-icon">📊</span>
+          <span>Аналитика</span>
+        </button>
+      </div>
+
       {incomeStatus && (
         <div className={`reminder-item income-status ${incomeStatus.received ? 'received' : ''}`}>
           <span>💰 Зарплата</span>
