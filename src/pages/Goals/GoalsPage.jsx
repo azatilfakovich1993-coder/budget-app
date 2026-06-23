@@ -86,6 +86,27 @@ export default function GoalsPage() {
   )
 
   const amount = targetAmount ? Number(targetAmount.replace(',', '.')) : 0
+
+  const breakdownText = useMemo(() => {
+    if (!amount || amount <= 0 || !profile?.expected_monthly_income) return null
+    const parts = []
+    if (headroom.obligatoryMonthly > 0) {
+      parts.push(`обязательные платежи ~${formatMoney(Math.round(headroom.obligatoryMonthly))}`)
+    }
+    if (headroom.essentialAmount > 0) {
+      parts.push(
+        `продукты/ЖКХ и другие обязательные категории ~${formatMoney(Math.round(headroom.essentialAmount))}${
+          headroom.essentialIsEstimate ? ' (по тратам этого месяца, истории пока мало)' : ' (по средним тратам за прошлые месяцы)'
+        }`,
+      )
+    }
+    if (headroom.otherGoalsMonthly > 0) {
+      parts.push(`другие цели ~${formatMoney(Math.round(headroom.otherGoalsMonthly))}`)
+    }
+    if (parts.length === 0) return null
+    return `С учётом дохода ~${formatMoney(profile.expected_monthly_income)}: ${parts.join(', ')}.`
+  }, [amount, headroom, profile])
+
   const suggestion = useMemo(() => {
     if (!amount || amount <= 0) return null
     if (!profile?.expected_monthly_income) {
@@ -177,6 +198,7 @@ export default function GoalsPage() {
 
           {suggestion && (
             <div className="goal-suggestion">
+              {breakdownText && <span className="muted goal-suggestion-breakdown">{breakdownText}</span>}
               <span>💡 {suggestion.text}</span>
               {suggestion.fillDate && (
                 <button type="button" className="quick-fill-chip" onClick={() => setTargetDate(suggestion.fillDate)}>

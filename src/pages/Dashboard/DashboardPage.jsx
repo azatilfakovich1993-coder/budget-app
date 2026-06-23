@@ -137,6 +137,20 @@ export default function DashboardPage() {
         )}
       </div>
 
+      {recommendation.discretionary?.length > 0 && (
+        <>
+          <h3 className="section-title">✂️ Можно сократить</h3>
+          <div className="discretionary-list">
+            {recommendation.discretionary.slice(0, 4).map((row) => (
+              <div className="discretionary-row" key={row.category?.id ?? row.category?.name}>
+                <span>{row.category?.icon} {row.category?.name ?? 'Без категории'}</span>
+                <span className="muted">~{formatMoney(Math.round(row.avgMonthly))}/мес</span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       <h3 className="section-title">Последние операции</h3>
       {loading && <p className="muted">Загрузка…</p>}
       {!loading && recent.length === 0 && <p className="muted">Пока нет операций</p>}
